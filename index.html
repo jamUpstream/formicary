@@ -1,0 +1,113 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Formicary</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="panel">
+      <svg
+        width="34"
+        height="34"
+        viewBox="-18 -18 36 36"
+        fill="currentColor"
+        style="color: var(--gold); transform: rotate(35deg)"
+      >
+        <ellipse cy="8" rx="5" ry="7" />
+        <circle r="3.6" />
+        <circle cy="-8" r="4.6" />
+        <path
+          d="M-2 -10l-4 -5h-3m11 5 4 -5h3M0 -2l-8 -2 -3 -5M0 -2l8 -2 3 -5M0 0l-9 1 -4 4M0 0l9 1 4 4M0 2l-7 5 -2 7M0 2l7 5 2 7"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+        />
+      </svg>
+      <strong>Formicary</strong><span class="divider"></span
+      ><i data-lucide="clock-3"></i><time>00:00</time>
+    </header>
+    <nav class="panel">
+      <button id="pause" title="Pause or resume (Space)">
+        <i data-lucide="pause"></i></button
+      ><button data-speed="1" class="active">1×</button
+      ><button data-speed="4">4×</button><button data-speed="16">16×</button
+      ><span class="divider"></span
+      ><button id="settings" title="World settings">
+        <i data-lucide="settings"></i>
+      </button>
+    </nav>
+    <aside class="panel">
+      <div class="row">
+        <b>Colonies</b
+        ><button id="stats" title="Live graphs">
+          <i data-lucide="chart-no-axes-combined"></i></button
+        ><button id="collapse" title="Collapse or expand">
+          <i data-lucide="chevron-up"></i>
+        </button>
+      </div>
+      <div id="list"></div>
+    </aside>
+    <section class="panel" id="detail" hidden></section>
+    <div id="labels"></div>
+    <div class="panel" id="camera">
+      <button title="Zoom in" id="plus"><i data-lucide="plus"></i></button
+      ><button title="Zoom out" id="minus"><i data-lucide="minus"></i></button
+      ><button title="Center map" id="center">
+        <i data-lucide="scan"></i>
+      </button>
+    </div>
+    <footer class="panel" id="tools"></footer>
+    <div class="panel" id="layer" hidden></div>
+    <div class="panel" id="inspect" hidden></div>
+    <div id="hint"></div>
+    <dialog>
+      <form>
+        <div class="row">
+          <b>World settings</b
+          ><button type="button" id="close" title="Close">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <label>Seed<input id="seed" required maxlength="48" /></label>
+        <label
+          >Map size<select id="size">
+            <option value="48">Small · 48</option>
+            <option value="72">Medium · 72</option>
+            <option value="96">Large · 96</option>
+          </select></label
+        >
+        <label
+          >Nests<select id="nests">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+          </select></label
+        >
+        <label
+          >Ants per nest<input
+            id="population"
+            type="number"
+            min="2"
+            max="1250"
+            required
+        /></label>
+        <div id="ranges"></div>
+        <p>
+          Drag to pan · Right-drag to rotate · Scroll to zoom<br />Tap an ant
+          with Inspect to follow it.
+        </p>
+        <div class="row">
+          <button type="button" id="save">Save</button
+          ><button type="button" id="load">Load</button
+          ><button class="active">Generate world</button>
+        </div>
+        <small id="status"></small>
+      </form>
+    </dialog>
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>
